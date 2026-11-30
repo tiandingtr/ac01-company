@@ -147,6 +147,14 @@ footer img{height:28px;filter:brightness(0) invert(0.7)}
   .full{grid-column:auto}
   .sh h2{font-size:26px}
 }
+
+/* ================= Homepage intro video (click to play; outside hero) ================= */
+.intro-video{padding:110px 0 0;background:var(--iv)}
+.intro-video-frame{aspect-ratio:16/9;background:#000;overflow:hidden}
+.intro-video-frame video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+@media(max-width:860px){
+  .intro-video{padding:70px 0 0}
+}
 </style>
 </head>
 <body>
@@ -195,6 +203,17 @@ footer img{height:28px;filter:brightness(0) invert(0.7)}
     </div>
   </div>
 </div>
+
+<!-- Company introduction video -->
+<section class="intro-video" id="intro-video" aria-label="Company introduction video">
+  <div class="w">
+    <div class="intro-video-frame">
+      <video controls playsinline webkit-playsinline preload="metadata" poster="../assets/video/tianding-intro-poster.jpg" width="1920" height="1080" aria-label="Company introduction video">
+        <source src="../assets/video/tianding-intro.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
 
 <!-- Business Scope -->
 <section id="business">
