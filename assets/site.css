@@ -133,6 +133,7 @@ img { max-width: 100%; height: auto; }
 
 section { padding: 52px 0; }
 main > section + section { border-top: 1px solid var(--line); }
+main > section.band { border-top: 0; }
 .biz, .trust, .trio { display: grid; gap: 18px; }
 .biz article, .trust article, .trio article, .card {
   background: var(--paper);
