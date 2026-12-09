@@ -1,0 +1,227 @@
+/* 天鼎官網共用樣式。顏色沿用既有深綠、象牙與金。 */
+:root {
+  --g: #1F3A2E;
+  --g-dark: #162a21;
+  --ivory: #F7F4EC;
+  --ink: #23201B;
+  --line: #C9C0AE;
+  --paper: #fff;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti TC", "Songti SC", "Noto Serif CJK TC", "Noto Serif CJK SC", serif;
+  --sans: "PingFang HK", "PingFang SC", "Hiragino Sans CNS", "Noto Sans CJK TC", "Noto Sans CJK SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--ivory);
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.3; color: var(--g); }
+h1 { font-size: clamp(32px, 5vw, 48px); margin: 0 0 16px; }
+h2 { font-size: clamp(26px, 3vw, 34px); margin: 0 0 16px; }
+h3 { font-size: 22px; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+a { color: var(--g); text-underline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  background: var(--paper);
+  color: var(--g);
+  padding: 10px 14px;
+  z-index: 30;
+}
+.skip:focus { top: 12px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.w { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.prose { max-width: 74ch; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ivory);
+  border-bottom: 2px solid var(--g);
+}
+.bar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.logo img { height: 40px; width: auto; display: block; }
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.nav-btn {
+  display: none;
+  min-height: 48px;
+  min-width: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 2px solid var(--g);
+  background: var(--paper);
+  color: var(--g);
+  font: inherit;
+  font-weight: 700;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--g);
+}
+.nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+@media (max-width: 980px) {
+  .nav-btn { display: inline-flex; }
+  .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+  .nav-toggle:checked ~ .nav { display: flex; }
+  .nav-toggle:focus-visible + .nav-btn { outline: 3px solid var(--g); outline-offset: 3px; }
+  .langs { margin: 8px 0 0; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .nav a { min-height: 48px; }
+}
+
+.hero { background: var(--g-dark); color: #F7F4EC; padding: 48px 0; }
+.hero h1, .hero h2, .hero p { color: #F7F4EC; }
+.hero a { color: #F7F4EC; }
+.hero-grid { display: grid; gap: 28px; align-items: center; }
+.eyebrow { margin: 0 0 8px; letter-spacing: .08em; font-size: 14px; color: #F7F4EC; }
+@media (min-width: 860px) {
+  .hero-grid { grid-template-columns: 1.15fr .85fr; }
+}
+
+section { padding: 52px 0; }
+main > section + section { border-top: 1px solid var(--line); }
+.biz, .trust, .trio { display: grid; gap: 18px; }
+.biz article, .trust article, .trio article, .card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+.biz article { padding: 0; overflow: hidden; }
+.biz .tx { padding: 16px 16px 18px; }
+.biz img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.no { font-weight: 700; letter-spacing: .08em; color: var(--g); margin: 0 0 4px; }
+@media (min-width: 800px) {
+  .biz { grid-template-columns: 1fr 1fr; }
+  .trust, .trio { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.video-frame { background: #000; aspect-ratio: 16 / 9; max-width: 100%; }
+.video-frame video { width: 100%; height: 100%; display: block; background: #000; object-fit: contain; }
+
+.band { background: var(--g); color: #F7F4EC; padding: 48px 0; }
+.band h2, .band p { color: #F7F4EC; }
+.band a { color: #F7F4EC; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 18px;
+  background: var(--g);
+  color: #F7F4EC;
+  text-decoration: none;
+  font-weight: 700;
+  border: 2px solid var(--g);
+}
+.hero .btn, .band .btn {
+  background: #F7F4EC;
+  color: var(--g-dark);
+  border-color: #F7F4EC;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; }
+caption { text-align: left; font-weight: 700; color: var(--g); margin: 0 0 8px; }
+th, td { border: 1px solid var(--line); padding: 12px 14px; text-align: left; vertical-align: top; }
+th { background: #EFE8D8; color: var(--g); }
+.notice { border-top: 2px solid var(--g); margin-top: 28px; padding-top: 16px; }
+
+.form-grid { display: grid; gap: 16px; margin-top: 8px; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; color: var(--g); }
+input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid #5C564C;
+  border-radius: 2px;
+  padding: 12px 14px;
+  width: 100%;
+  min-height: 48px;
+}
+textarea { min-height: 140px; resize: vertical; }
+button.btn { cursor: pointer; }
+.form-error {
+  border: 2px solid #5C1212;
+  background: #F8EBEB;
+  color: #5C1212;
+  padding: 12px 14px;
+  margin: 0 0 16px;
+}
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (min-width: 800px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .full { grid-column: 1 / -1; }
+}
+
+.site-footer { background: var(--g-dark); color: #F7F4EC; padding: 36px 0; }
+.site-footer a { color: #F7F4EC; }
+.site-footer p { margin: 0 0 8px; }
+:focus-visible { outline: 3px solid var(--g); outline-offset: 3px; }
+.hero :focus-visible, .band :focus-visible, .site-footer :focus-visible { outline-color: #F7F4EC; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
