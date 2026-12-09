@@ -4,7 +4,6 @@
   var loadedAt = Date.now();
   var hidden = form.querySelector('input[name="loaded_at"]');
   if (hidden) hidden.value = String(loadedAt);
-  var endpoint = String(window.TIANDING_INQUIRY_ENDPOINT || "").trim();
   var failText = form.getAttribute("data-fail") || "";
   var thanks = form.getAttribute("data-thanks") || "";
   var alertBox = document.getElementById("inquiry-error");
@@ -39,6 +38,7 @@
       showFail();
       return;
     }
+    var endpoint = String(window.TIANDING_INQUIRY_ENDPOINT || "").trim();
     if (!endpoint) {
       showFail();
       return;
