@@ -1,0 +1,17 @@
+name = "tianding-form-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://tianding.asia,https://www.tianding.asia"
+# APPS_SCRIPT_URL 与 SHARED_SECRET 用 `wrangler secret put` 写入，不要写进仓库
+
+# 可选：KV 限流（没有也能跑，只是不限流）
+# [[kv_namespaces]]
+# binding = "RATE"
+# id = "<KV_NAMESPACE_ID>"
+
+# 自定义域（需 tianding.asia 已在 Cloudflare 托管）
+# [[routes]]
+# pattern = "form.tianding.asia/*"
+# zone_name = "tianding.asia"
