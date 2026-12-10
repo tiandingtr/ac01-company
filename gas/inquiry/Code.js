@@ -1,6 +1,10 @@
 /**
  * 詢盤 Web App。只隨倉庫提交，此次不部署、不建立試算表、不寄出郵件。
- * 部署前由客戶在指令碼屬性寫入 INQUIRY_SPREADSHEET_ID（客戶自有試算表）。
+ * 部署前由天鼎在指令碼屬性寫入 INQUIRY_SPREADSHEET_ID（天鼎自有試算表）
+ * 與 INQUIRY_SHARED_SECRET（與 Worker 相同，不寫進倉庫）。
+ * 本檔只核對共享密、寫表、發信。不按 IP 計次。計次在 Cloudflare Worker。
+ * doPost 讀不到自訂 HTTP 頭，因此核對 JSON 欄位 sharedSecret。該欄不入表、不入信。
+ * Worker 仍同時送出標頭 X-Tianding-Shared-Secret。
  * 表頭由 HEADERS 定義。試算表為空時，doPost 會先寫入這一列。
  */
 var HEADERS = [
@@ -39,24 +43,43 @@ var CATEGORIES = {
 };
 
 var LANGS = { 'zh-Hant': true, 'zh-Hans': true, 'en': true };
-var RATE_LIMIT = 5;
-var RATE_WINDOW_MS = 60 * 60 * 1000;
 
 function doGet() {
   return ContentService.createTextOutput('POST');
 }
 
 function doPost(e) {
-  var data = readBody_(e);
-  checkSpam_(data);
-  var ip = callerIp_(e);
-  enforceRate_(ip);
-  var row = buildRow_(data);
-  openSheet_().appendRow(row);
-  notify_(data);
+  try {
+    var data = readBody_(e);
+    checkSecret_(data);
+    checkSpam_(data);
+    var row = buildRow_(data);
+    openSheet_().appendRow(row);
+    notify_(data);
+    return json_({ ok: true });
+  } catch (err) {
+    var code = String(err && err.message || 'error');
+    if (code.length > 40) code = 'error';
+    return json_({ ok: false, error: code });
+  }
+}
+
+function json_(obj) {
   return ContentService
-    .createTextOutput(JSON.stringify({ ok: true }))
+    .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function checkSecret_(data) {
+  var expected = PropertiesService.getScriptProperties().getProperty('INQUIRY_SHARED_SECRET');
+  if (!expected) throw new Error('missing secret');
+  var got = String(data && data.sharedSecret || '');
+  if (got.length !== expected.length) throw new Error('secret');
+  var diff = 0;
+  for (var i = 0; i < expected.length; i++) {
+    diff |= expected.charCodeAt(i) ^ got.charCodeAt(i);
+  }
+  if (diff !== 0) throw new Error('secret');
 }
 
 function readBody_(e) {
@@ -70,41 +93,6 @@ function checkSpam_(data) {
   if (clean_(data.extra_field, 200, false)) throw new Error('extra');
   var loaded = Number(data.loadedAt);
   if (!isFinite(loaded) || Date.now() - loaded < 3000) throw new Error('fast');
-}
-
-function callerIp_(e) {
-  // Web App 的 doPost 事件不提供呼叫方位址。
-  // 不讀取表單正文中的位址，避免由提交方自行填寫。
-  return '';
-}
-
-function enforceRate_(ip) {
-  if (!ip) return;
-  var lock = LockService.getScriptLock();
-  lock.waitLock(15000);
-  try {
-    var props = PropertiesService.getScriptProperties();
-    var key = 'rl:' + ip;
-    var now = Date.now();
-    var raw = props.getProperty(key);
-    var stamps = [];
-    if (raw) {
-      try { stamps = JSON.parse(raw); } catch (err) { stamps = []; }
-    }
-    var kept = [];
-    for (var i = 0; i < stamps.length; i++) {
-      var t = Number(stamps[i]);
-      if (now - t < RATE_WINDOW_MS) kept.push(t);
-    }
-    if (kept.length >= RATE_LIMIT) {
-      props.setProperty(key, JSON.stringify(kept));
-      throw new Error('rate');
-    }
-    kept.push(now);
-    props.setProperty(key, JSON.stringify(kept));
-  } finally {
-    lock.releaseLock();
-  }
 }
 
 function buildRow_(data) {

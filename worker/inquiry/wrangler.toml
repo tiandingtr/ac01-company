@@ -1,0 +1,15 @@
+# 待批方案，不是生产配置。
+# 未经 Kevin 书面批准，不要执行 wrangler deploy，不要把 form.tianding.asia 写入 DNS。
+# 账户编号、KV 编号、Apps Script 网址、共享密都不在本文件。部署时用 wrangler secret 写入。
+
+name = "tianding-inquiry"
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+
+# [[kv_namespaces]]
+# binding = "INQUIRY_RATE"
+# id = "<批准并创建 KV 之后填写>"
+
+# [[routes]]
+# pattern = "form.tianding.asia"
+# custom_domain = true
