@@ -68,7 +68,7 @@
     var timer = setTimeout(function () { controller.abort(); }, 8000);
     fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
       signal: controller.signal
     }).then(function (res) {
